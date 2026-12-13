@@ -11,21 +11,22 @@
 
 # research-template
 
-Every number in the manuscript is computed from `results/numbers.json`. Analyses change only through `config.yaml`. Based on [DevilEars/repo-template](https://github.com/DevilEars/repo-template) so template updates can be merged in.
+Reproducible research pipeline for public omics data and statistics. Every number in the manuscript is computed from `results/numbers.json`. Analyses change through `config.yaml`. Based on [DevilEars/repo-template](https://github.com/DevilEars/repo-template) so template updates can be merged in.
 
-## Quickstart
+## What you get
 
-On GitHub, click **Use this template**. Then:
+- Config-driven analyses — edit `config.yaml`, not scripts.
+- Manifest records every download (URL, date, SHA-256).
+- Known-answer tests on simulated data as the pattern for new models.
+- Manuscript rendered from a template; unknown keys raise.
+- `make check` (ruff, pytest, pip-audit) before any pull request.
+- Hooks and checks block AI attribution and AI commit identities.
 
-```bash
-git config core.hooksPath .githooks
-git config user.name "Your Name"
-git config user.email "your-id+username@users.noreply.github.com"
-uv sync
-make all && make check
-```
+## What you do not get
 
-`make fetch` skips cleanly when offline. The example dataset in `config.yaml` is a placeholder.
+- Raw or processed data in git.
+- Hand-typed numbers in the manuscript.
+- One-off scripts that bypass config.
 
 ## Pipeline
 
@@ -39,17 +40,19 @@ flowchart LR
   template[manuscript.template.md] --> paper
 ```
 
-Raw and processed data never enter git. The render script refuses unknown keys.
+## Pipeline
 
-## What you get / what you do not get
+On GitHub, click **Use this template**. Then:
 
-| You get | You do not get |
-|---------|----------------|
-| Config-driven analyses (`config.yaml` only) | Hand-edited analysis scripts |
-| Manifest with URL, date, SHA-256 | Raw or processed data in the repo |
-| Known-answer tests on simulated data | Hand-typed numbers in the manuscript |
-| Manuscript rendered from a template | One-off scripts that bypass config |
-| `make check` (ruff, pytest, pip-audit) | AI attribution or AI commit identities |
+```bash
+git config core.hooksPath .githooks
+git config user.name "Your Name"
+git config user.email "your-id+username@users.noreply.github.com"
+uv sync
+make all && make check
+```
+
+`make fetch` skips cleanly when offline. The example dataset in `config.yaml` is a placeholder.
 
 ## Make targets
 
