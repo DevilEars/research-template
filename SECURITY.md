@@ -6,9 +6,7 @@ reporting on this repo if it is enabled, otherwise contact the owner
 
 Do not commit secrets (`.env`, keystores, credentials).
 
-CI fails `npm audit --audit-level=high` on every lockfile, including
-devDependencies. Do not use `npm audit fix --force`. Upgrade the offending
-package on its own branch and review breaking changes first.
+CI fails `pip-audit` (via `make check`) on every lockfile. Do not force upgrades. Upgrade the offending package on its own branch and review breaking changes first.
 
 This repository also runs Gitleaks on pushes and pull requests as a
 secret-scanning fallback that does not depend on GitHub Advanced Security.

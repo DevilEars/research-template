@@ -24,15 +24,18 @@ working in a DevilEars repo created from this template. Repo-specific rules go a
 
 ## Code standards
 
-- Node version from `.nvmrc`; TypeScript in strict mode.
-- Runtimes and toolchains (Node, Java and others) use the latest LTS release, never a
-  "Current" or non-LTS one. Look the version up before choosing it, never from memory,
-  and move each repo up on its own branch when a new LTS comes out.
-- `npm run typecheck` and `npm test` pass before a pull request is opened.
-- `npm audit --audit-level=high` passes. Never run `npm audit fix --force`; upgrade
-  the offending package on its own branch.
-- No secrets in the repo (`.env`, keys, keystores). Use `.env.example` for names only.
-- Keep work reproducible: scripts and documented commands, never one-off manual steps.
+- Python version from `.python-version` (latest stable that numpy, pandas, scipy, statsmodels and lifelines support).
+- Use uv with `uv.lock`. Ruff for check and format. pytest. pip-audit.
+- `make check` (ruff check, ruff format --check, pytest, pip-audit --skip-editable) passes before a pull request.
+- No secrets in the repo. Never commit data.
+
+## Research rules
+
+- Raw and processed data are never committed.
+- Every number in `paper/manuscript.md` comes from `results/numbers.json` via the render script, never typed by hand, and only the template file is edited.
+- Analyses change through `config.yaml`.
+- New model code gets a known-answer test on simulated data.
+- `make check` passes before a pull request.
 
 ## Repo-specific rules
 

@@ -22,3 +22,14 @@ keystore.properties
 # Expo / native (harmless on a web repo; do not commit generated CNG trees)
 .expo
 .expo-shared
+
+# Python / research
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/raw/
+data/processed/
+results/
+paper/manuscript.md
