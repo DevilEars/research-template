@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="docs/banner.jpg" alt="research-template banner" width="800">
+</p>
+
+<p align="center">
+  <a href="https://github.com/DevilEars/research-template/actions/workflows/ci.yml"><img src="https://github.com/DevilEars/research-template/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.14-blue.svg" alt="Python 3.14">
+  <img src="https://img.shields.io/badge/uv-locked-brightgreen.svg" alt="uv">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT"></a>
+</p>
+
 # research-template
 
 Reproducible research pipeline for public omics data and statistics. Every number in the manuscript is computed from `results/numbers.json`. Analyses change through `config.yaml`. Based on [DevilEars/repo-template](https://github.com/DevilEars/repo-template) so template updates can be merged in.
@@ -29,7 +40,7 @@ flowchart LR
   template[manuscript.template.md] --> paper
 ```
 
-## Start a project
+## Pipeline
 
 On GitHub, click **Use this template**. Then:
 
