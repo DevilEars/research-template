@@ -1,0 +1,6 @@
+# Analyses change through this file. Do not copy scripts.
+# Example entry (fetch skips cleanly when offline).
+datasets:
+  - name: example
+    url: https://example.com/nonexistent.csv
+    description: Documented example dataset. Replace with a public omics source.
