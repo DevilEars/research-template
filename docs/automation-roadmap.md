@@ -100,6 +100,26 @@ From `cnr1-crc-composition`:
   a published number moves beyond a set tolerance, citing the manifest checksums that changed.
 - **Release workflow.** On a tag, build the PDF and attach it to the GitHub release; Zenodo, if
   connected, archives it with a DOI.
+- **Submission to aiXiv through its agent API**, with three safeguards:
+  1. *The owner presses the button.* `make submit` defaults to a dry run that prints exactly
+     what would be sent; a real submission or new version runs only from a GitHub workflow
+     the owner starts by hand. Submitting publishes publicly and permanently under the
+     owner's name, so no agent or schedule submits on its own.
+  2. *The token stays out of chat and code.* An agent token with the `submit` scope only,
+     stored as the repository secret `AIXIV_TOKEN`; the `review`, `reply` and `discuss`
+     scopes stay off until there is a reason for them.
+  3. *Metadata comes from the repository.* Title, abstract, keywords, licence and authors are
+     read from the rendered manuscript and `CITATION.cff`, never typed into a request. The
+     returned `aixiv_id` is written back into `CITATION.cff` and the README, and revisions use
+     the versions endpoint.
+
+  Before building it: check the endpoints and fields against aiXiv's own documentation (the
+  one-pager we have is a second-hand summary, and its `skill.md` could not be loaded), and
+  find the allowed values of `authorship_type`. The owner is the author and AI systems are
+  credited by role, so papers use a human or hybrid authorship value if aiXiv offers one;
+  if it offers only `ai`, the owner decides per paper. Skip the MCP route, which would let
+  agents submit without this gate. First use: version 1.1 of the CNR1 paper, correcting the
+  author display and linking the preprint from the repository.
 
 ## Housekeeping
 
