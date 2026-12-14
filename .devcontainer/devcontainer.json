@@ -1,7 +1,7 @@
 {
   "name": "research-template",
   "image": "mcr.microsoft.com/devcontainers/python:3.14",
-  "postCreateCommand": "uv sync && git config user.name 'De Villiers Neethling' && git config user.email '49192883+DevilEars@users.noreply.github.com' && git config core.hooksPath .githooks",
+  "postCreateCommand": "uv sync && git config core.hooksPath .githooks",
   "customizations": {
     "vscode": {
       "extensions": [
