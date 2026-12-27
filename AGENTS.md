@@ -37,6 +37,27 @@ working in a DevilEars repo created from this template. Repo-specific rules go a
 - New model code gets a known-answer test on simulated data.
 - `make check` passes before a pull request.
 
+## Locking a rule
+
+Before any rule, threshold or decision criterion is written into `config.yaml` and
+treated as locked:
+
+1. State the quantity the rule measures and the nuisance factors that can change its
+   value (cell composition, detection rate, sample size, cohort, platform).
+2. Run it on simulated data that varies those factors over the ranges expected in the
+   real data. Lock it only if it gives the intended answer across that range; otherwise
+   revise or drop it. Commit the simulation as a test.
+3. For any numerical threshold, also report the answer at reasonable neighbouring
+   values. A result that flips between them is reported as threshold-dependent.
+4. Choose the development dataset or split before any of its values are examined, or by
+   a written rule. Design the rule on that data only.
+5. Lock by committing the config with the date and one line stating what has and has
+   not been seen.
+6. Record every later change in `DEVIATIONS.md`: date, the change, the reason, what had
+   been seen, and whether any reported result changes. The manuscript reproduces it.
+7. Write predictions for later data (gene by gene or contrast by contrast) and commit
+   them before that data is examined. Report wrong predictions as wrong.
+
 ## Repo-specific rules
 
 None yet.
