@@ -36,6 +36,8 @@ working in a DevilEars repo created from this template. Repo-specific rules go a
 - Analyses change through `config.yaml`.
 - New model code gets a known-answer test on simulated data.
 - `make check` passes before a pull request.
+- Every pre-specified criterion is reported with its outcome, whether it passed or failed. A failed criterion is never dropped, softened, or retuned against the data it was meant to test.
+- Anything added after the results it responds to is labelled post hoc where it is reported, and recorded in `DEVIATIONS.md`.
 
 ## Pre-locking protocol for any analysis rule or statistic
 
