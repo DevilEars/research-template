@@ -24,10 +24,18 @@ working in a DevilEars repo created from this template. Repo-specific rules go a
 
 ## Code standards
 
-- Python version from `.python-version` (latest stable that numpy, pandas, scipy, statsmodels and lifelines support).
+- Python version from `.python-version` (latest stable that numpy, pandas, scipy and statsmodels support).
 - Use uv with `uv.lock`. Ruff for check and format. pytest. pip-audit.
 - `make check` (ruff check, ruff format --check, pytest, pip-audit --skip-editable) passes before a pull request.
 - No secrets in the repo. Never commit data.
+- lifelines is not a dependency here. If a repo adds it, keep its floor low
+  (`lifelines>=0.29`) so the resolver can pick 0.30.0, the newest release that allows
+  pandas 3; 0.30.3 and later cap pandas below 3.0, which makes the pair unsatisfiable
+  against the pandas floor above, and a floor the resolver *can* satisfy makes it
+  downgrade pandas silently instead. lifelines also pulls in pillow, so `pip-audit` then
+  flags CVE-2026-137940 (an unreachable ImageMath crash, no fixed release yet): ignore it
+  by ID in the `check` target with the reason in a comment, and add a test that fails once
+  pillow reaches 13.1.0 so the workaround does not outlive its cause.
 
 ## Research rules
 
